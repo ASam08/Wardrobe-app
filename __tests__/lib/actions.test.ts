@@ -148,7 +148,7 @@ beforeEach(async () => {
 })
 
 afterEach(() => {
-  errorSpy.mockRestore()
+  jest.restoreAllMocks()
 })
 
 describe("retrieveUserId", () => {
@@ -203,6 +203,17 @@ describe("createCategory", () => {
     const rows = await allCategories()
     expect(rows).toHaveLength(2)
     expect(rows.find((r) => r.id === result.id)?.userId).toBe(USER)
+  })
+
+  it("fails when the insert yields nothing and no category appears", async () => {
+    jest.spyOn(db(), "insert").mockReturnValue({
+      values: () => ({
+        onConflictDoNothing: () => ({ returning: async () => [] }),
+      }),
+    } as never)
+    await expect(createCategory("Scarves")).rejects.toThrow(
+      "Couldn't create category"
+    )
   })
 
   it("returns one shared category when two requests race", async () => {
@@ -352,6 +363,30 @@ describe("updateItem", () => {
     await expect(updateItem(item.id, form({ colours: [] }))).rejects.toThrow()
     const [row] = await allItems()
     expect(row.name).toBe("Shirt")
+  })
+
+  it("logs and rethrows when the update fails", async () => {
+    const item = await seedItem()
+    jest.spyOn(db(), "update").mockImplementation(() => {
+      throw new Error("db down")
+    })
+    await expect(updateItem(item.id, form())).rejects.toThrow("db down")
+    expect(errorSpy).toHaveBeenCalledWith(
+      "Error updating item:",
+      expect.any(Error)
+    )
+  })
+
+  it("reports the item as missing when it disappears before the update", async () => {
+    const item = await seedItem()
+    jest.spyOn(db(), "update").mockReturnValue({
+      set: () => ({ where: () => ({ returning: async () => [] }) }),
+    } as never)
+    await expect(updateItem(item.id, form())).rejects.toThrow("Item not found")
+    expect(errorSpy).toHaveBeenCalledWith(
+      "Error updating item:",
+      expect.any(Error)
+    )
   })
 })
 

@@ -51,7 +51,7 @@ export async function retrieveItems(): Promise<WardrobeItem[]> {
       },
     })
 
-    return Promise.all(
+    return await Promise.all(
       rows.map(async ({ images, ...item }) => ({
         ...item,
         thumbUrl: images[0]

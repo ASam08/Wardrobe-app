@@ -22,10 +22,6 @@ import {
   type ImageType,
 } from "@/lib/image-config"
 
-function isSeason(value: string): value is Season {
-  return (schema.seasonEnum.enumValues as readonly string[]).includes(value)
-}
-
 export async function retrieveUserId() {
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session) throw new Error("User is not authenticated")

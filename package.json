@@ -14,8 +14,7 @@
     "s3:cors": "tsx --env-file=.env.local scripts/set-cors.mts",
     "s3:sweep": "tsx --env-file=.env.local scripts/sweep-orphans.mts",
     "test": "node --no-warnings --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "test:watch": "node --no-warnings --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
-    "test:coverage": "node --no-warnings --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+    "test:watch": "node --no-warnings --experimental-vm-modules node_modules/jest/bin/jest.js --watch"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1179.0",

@@ -5,7 +5,9 @@ import * as schema from "../db/schema"
 import { env, makeS3Client } from "./s3-client"
 
 function minutes(name: string, fallback: number) {
-  const value = Number(process.env[name] ?? fallback)
+  const raw = process.env[name]
+  if (raw === undefined || raw.trim() === "") return fallback
+  const value = Number(raw)
   return Number.isFinite(value) && value >= 0 ? value : fallback
 }
 

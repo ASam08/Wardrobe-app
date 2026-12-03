@@ -10,8 +10,6 @@ const isSeason = (v: string): v is Season =>
 const isColour = (v: string): v is ColourName =>
   (COLOUR_NAMES as readonly string[]).includes(v)
 
-const FILTER_KEYS = ["category", "season", "colour"] as const
-
 export function filtersFromSearchParams(
   params: Pick<URLSearchParams, "get">,
   validCategoryIds: Set<string>

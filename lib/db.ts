@@ -14,8 +14,7 @@ if (!POSTGRES_USER || !POSTGRES_PASSWORD) {
   )
 }
 
-export const DATABASE_URL = `postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}`
-
+export const DATABASE_URL = `postgres://${encodeURIComponent(POSTGRES_USER)}:${encodeURIComponent(POSTGRES_PASSWORD)}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}`
 export const sqlConn = drizzle(DATABASE_URL, {
   schema: { ...schema, ...relations },
 })

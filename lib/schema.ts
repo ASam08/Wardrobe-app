@@ -18,7 +18,7 @@ export const passwordSchema = z
 
 export const itemFormSchema = z
   .object({
-    name: z.string().min(1, "Name is required"),
+    name: z.string().trim().min(1, "Name is required"),
     categoryId: z.string().min(1, "Category is required"),
     newCategoryName: z.string().trim().optional(),
     season: z.enum(seasonEnum.enumValues, { message: "Invalid season" }),
@@ -87,8 +87,8 @@ export const changePasswordSchema = z
 export type ChangePasswordValues = z.infer<typeof changePasswordSchema>
 
 export const editUserSchema = z.object({
-  name: z.string().min(1, { message: "Name is required" }).trim(),
-  email: z.string().email({ message: "Invalid email address" }).trim(),
+  name: z.string().trim().min(1, { message: "Name is required" }),
+  email: z.string().trim().email({ message: "Invalid email address" }),
 })
 
 export type EditUserValues = z.infer<typeof editUserSchema>

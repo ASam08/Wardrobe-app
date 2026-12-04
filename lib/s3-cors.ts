@@ -2,10 +2,11 @@ import { PutBucketCorsCommand, GetBucketCorsCommand } from "@aws-sdk/client-s3"
 import { env, makeS3Client } from "./s3-client"
 
 function origins() {
-  return (process.env.S3_CORS_ORIGINS ?? "http://localhost:3000")
+  const configured = (process.env.S3_CORS_ORIGINS ?? "")
     .split(",")
     .map((o) => o.trim())
     .filter(Boolean)
+  return configured.length ? configured : ["http://localhost:3000"]
 }
 
 /** Sets the bucket's CORS rule (replaces any existing rules) and returns what Garage stored. */

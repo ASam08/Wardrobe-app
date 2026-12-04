@@ -17,7 +17,7 @@ let publicClient: S3Client | undefined
 const internal = () => (internalClient ??= makeS3Client(env("S3_ENDPOINT")))
 const signer = () =>
   (publicClient ??= makeS3Client(
-    process.env.S3_PUBLIC_ENDPOINT ?? env("S3_ENDPOINT")
+    process.env.S3_PUBLIC_ENDPOINT?.trim() || env("S3_ENDPOINT")
   ))
 
 const bucket = () => env("S3_BUCKET_NAME")

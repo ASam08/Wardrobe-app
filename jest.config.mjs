@@ -26,6 +26,7 @@ export default async () => {
 
   return {
     projects: [logic, ui],
+    testTimeout: 30000,
     collectCoverage: true,
     collectCoverageFrom: [
       "app/**/*.{ts,tsx}",

@@ -27,7 +27,7 @@ import { PasswordRequirementsHover } from "@/components/password-requirements-ho
 
 const SignupFormSchema = z
   .object({
-    name: z.string().min(1, { message: "Name is required" }).trim(),
+    name: z.string().trim().min(1, { message: "Name is required" }),
     email: z.string().email({ message: "Invalid email address" }).trim(),
     password: passwordSchema,
     confirmPassword: z.string(),

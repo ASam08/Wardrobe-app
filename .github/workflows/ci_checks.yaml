@@ -32,15 +32,14 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm typecheck
 
-  # Enable once Jest is set up and `pnpm test` exists
-  # test:
-  #   name: Test
-  #   runs-on: ubuntu-latest
-  #   timeout-minutes: 10
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - uses: ./.github/actions/setup
-  #     - run: pnpm test
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm test --ci
 
   build:
     name: Build

@@ -9,7 +9,7 @@ export default async function AppLayout({
   children: React.ReactNode
 }) {
   const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/sign-in")
+  if (!session) redirect("/login")
 
   return (
     <div className="relative min-h-screen max-w-screen">

@@ -163,11 +163,10 @@ export function ItemDialog({
     finish()
   }
 
-  async function retryUpload() {
-    if (!savedItem) return
+  async function retryUpload(item: SavedItem) {
     setIsRetrying(true)
     setImageError(null)
-    await uploadAndFinish(savedItem)
+    await uploadAndFinish(item)
     setIsRetrying(false)
   }
 
@@ -446,7 +445,7 @@ export function ItemDialog({
                   </Button>
                   <Button
                     type="button"
-                    onClick={retryUpload}
+                    onClick={() => retryUpload(savedItem)}
                     disabled={isRetrying}
                   >
                     {isRetrying ? "Uploading…" : "Retry upload"}

@@ -3,7 +3,7 @@ import * as schema from "@/db/schema"
 import { auth } from "@/lib/auth"
 import { COLOUR_NAMES, NEW_CATEGORY } from "@/lib/constants"
 import { IMAGE_TYPES, MAX_FULL_BYTES } from "@/lib/image-config"
-import type { ItemFormValues } from "@/lib/schema"
+import { itemFormSchema, type ItemFormValues } from "@/lib/schema"
 import { createUploadUrl, deleteObject, objectSize } from "@/lib/s3"
 import {
   confirmImageUpload,
@@ -244,6 +244,20 @@ describe("createItem", () => {
     expect(await allItems()).toHaveLength(0)
   })
 
+  it.each([undefined, ""])(
+    "refuses a new category with no name even if validation lets it through (%j)",
+    async (newCategoryName) => {
+      jest
+        .spyOn(itemFormSchema, "parse")
+        .mockReturnValueOnce(form({ newCategoryName }) as never)
+      await expect(createItem(form())).rejects.toThrow(
+        "New category name is required"
+      )
+      expect(await allItems()).toHaveLength(0)
+      expect(await allCategories()).toHaveLength(0)
+    }
+  )
+
   it("creates the item with a new category for the signed-in user", async () => {
     const created = await createItem(form())
     const [item] = await allItems()
@@ -343,6 +357,22 @@ describe("updateItem", () => {
       "Item not found"
     )
   })
+
+  it.each([undefined, ""])(
+    "refuses a new category with no name even if validation lets it through (%j)",
+    async (newCategoryName) => {
+      const item = await seedItem()
+      jest
+        .spyOn(itemFormSchema, "parse")
+        .mockReturnValueOnce(form({ newCategoryName }) as never)
+      await expect(updateItem(item.id, form())).rejects.toThrow(
+        "New category name is required"
+      )
+      const [row] = await allItems()
+      expect(row.name).toBe("Shirt")
+      expect(await allCategories()).toHaveLength(0)
+    }
+  )
 
   it("rejects another user's category and leaves the item unchanged", async () => {
     const item = await seedItem()

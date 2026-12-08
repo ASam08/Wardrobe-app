@@ -54,7 +54,6 @@ export function EmailForm({ user }: { user: User }) {
   }
 
   async function onVerify({ password }: VerifyPasswordValues) {
-    if (!pendingEmail) return
     const verified = await verifyUserPassword(password)
     if (!verified) {
       verifyForm.setError("password", { message: "Incorrect password" })
@@ -63,7 +62,7 @@ export function EmailForm({ user }: { user: User }) {
     const ok = await runAuthAction(
       () =>
         authClient.changeEmail({
-          newEmail: pendingEmail,
+          newEmail: pendingEmail!,
           callbackURL: "/dashboard",
         }),
       "Email updated.",

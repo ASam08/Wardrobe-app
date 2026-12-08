@@ -22,10 +22,9 @@ const emptyValues: ChangePasswordValues = {
   revokeSessions: true,
 }
 
-function messagesOf(error?: RHFFieldError) {
-  if (!error) return []
-  const all = error.types ? Object.values(error.types).flat() : [error.message]
-  return all
+function messagesOf(error: RHFFieldError) {
+  return Object.values(error.types!)
+    .flat()
     .filter((m): m is string => typeof m === "string")
     .map((message) => ({ message }))
 }
@@ -93,7 +92,7 @@ export function PasswordForm() {
             {fieldState.invalid && (
               <>
                 <p className="text-sm text-destructive">New password must:</p>
-                <FieldError errors={messagesOf(fieldState.error)} />
+                <FieldError errors={messagesOf(fieldState.error!)} />
               </>
             )}
           </Field>

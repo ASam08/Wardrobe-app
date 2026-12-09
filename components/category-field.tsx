@@ -37,11 +37,13 @@ export function CategoryField({
   const selected: Option | null =
     pending ?? categories.find((c) => c.id === field.value) ?? null
 
+  const selectedKey = `${selected?.id ?? ""}|${selected?.name ?? ""}`
   const [query, setQuery] = React.useState(() => selected?.name ?? "")
-
-  React.useEffect(() => {
+  const [syncedKey, setSyncedKey] = React.useState(selectedKey)
+  if (syncedKey !== selectedKey) {
+    setSyncedKey(selectedKey)
     setQuery(selected?.name ?? "")
-  }, [selected?.id, selected?.name])
+  }
 
   const typed = query.trim()
   const options = React.useMemo<Option[]>(() => {

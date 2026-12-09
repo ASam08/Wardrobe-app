@@ -22,7 +22,6 @@ const originalEnv = Object.fromEntries(
 type SendMock = jest.Mock<Promise<unknown>, [unknown]>
 
 let send: SendMock
-let errorSpy: jest.SpyInstance
 
 function load() {
   let s3!: typeof import("@/lib/s3")
@@ -60,7 +59,7 @@ beforeEach(() => {
   process.env.S3_ACCESS_KEY = "AKIATEST"
   process.env.S3_SECRET_KEY = "secret-key"
   send = jest.fn<Promise<unknown>, [unknown]>(async () => ({}))
-  errorSpy = jest.spyOn(console, "error").mockImplementation(() => {})
+  jest.spyOn(console, "error").mockImplementation(() => {})
 })
 
 afterEach(() => {

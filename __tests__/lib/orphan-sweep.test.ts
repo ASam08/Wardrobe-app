@@ -620,7 +620,6 @@ describe("sweepOrphans", () => {
 })
 
 describe("startOrphanSweeper", () => {
-  const HOURS = 60 * HOUR
   let intervals: { run: () => void; ms: number; unref: jest.Mock }[]
   let timeoutSpy: jest.SpyInstance
 

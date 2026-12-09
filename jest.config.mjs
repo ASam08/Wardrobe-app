@@ -8,7 +8,7 @@ const shared = {
   clearMocks: true,
 }
 
-export default async () => {
+const config = async () => {
   const [logic, ui] = await Promise.all([
     createJestConfig({
       ...shared,
@@ -50,3 +50,5 @@ export default async () => {
     coverageReporters: ["json", "text", "lcov"],
   }
 }
+
+export default config

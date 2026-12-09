@@ -14,14 +14,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  #   lint:
-  #     name: Lint
-  #     runs-on: ubuntu-latest
-  #     timeout-minutes: 10
-  #     steps:
-  #       - uses: actions/checkout@v4
-  #       - uses: ./.github/actions/setup
-  #       - run: pnpm lint
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm lint
 
   typecheck:
     name: Typecheck

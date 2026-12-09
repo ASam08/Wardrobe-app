@@ -239,7 +239,8 @@ export function ItemDialog({
         }
       />
       <DialogContent>
-        <form id="item-form" onSubmit={form.handleSubmit(onSubmit)}>
+        <form id="item-form" onSubmit={(e) => form.handleSubmit(onSubmit)(e)}>
+          {" "}
           <Card className="-m-(--card-spacing)">
             <CardHeader>
               <CardTitle>

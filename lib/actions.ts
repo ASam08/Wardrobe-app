@@ -6,7 +6,6 @@ import { eq, or, isNull, and, sql } from "drizzle-orm"
 import { z } from "zod"
 import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
-import { Season } from "@/lib/definitions"
 import {
   itemFormSchema,
   type ItemFormValues,

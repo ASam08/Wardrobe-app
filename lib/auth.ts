@@ -3,6 +3,8 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { admin } from "better-auth/plugins"
 import { sqlConn } from "@/lib/db"
 import * as schema from "@/db/schema"
+import { sendPasswordResetEmail, sendWelcomeEmail } from "@/lib/email"
+import { createAuthMiddleware } from "better-auth/api"
 
 const approvalRequired = process.env.APPROVE_SIGNUPS?.toLowerCase() === "true"
 const baseURL = process.env.BETTER_AUTH_URL ?? "http://localhost:3000"
@@ -24,6 +26,29 @@ export const auth = betterAuth({
 
   emailAndPassword: {
     enabled: true,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, url, token }, request) => {
+      void sendPasswordResetEmail({
+        email: user.email,
+        url: url,
+      })
+    },
+    onPasswordReset: async ({ user }, request) => {
+      console.log(`Password for user ${user.email} has been reset.`)
+    },
+  },
+
+  hooks: {
+    after: createAuthMiddleware(async (ctx) => {
+      if (ctx.path.startsWith("/sign-up")) {
+        const newSession = ctx.context.newSession
+        if (newSession) {
+          await ctx.context.runInBackgroundOrAwait(
+            sendWelcomeEmail(newSession.user.email, newSession.user.name)
+          )
+        }
+      }
+    }),
   },
 
   databaseHooks: {

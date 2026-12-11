@@ -5,6 +5,10 @@ import PasswordResetEmail from "@/components/emails/password-reset-email"
 const resendApiKey = process.env.RESEND_API_KEY
 const emailDomain = process.env.EMAIL_DOMAIN
 const resend = resendApiKey ? new Resend(process.env.RESEND_API_KEY) : null
+const appUrl = (process.env.BETTER_AUTH_URL ?? "http://localhost:3000").replace(
+  /\/+$/,
+  ""
+)
 
 // TODO: Change name from "Wardrobe" once app name is finalised
 
@@ -28,7 +32,7 @@ export async function sendWelcomeEmail(
     subject: "Welcome to Wardrobe",
     react: WelcomeEmail({
       name,
-      loginLink: `${process.env.WARDROBE_URL}/login`,
+      loginLink: `${appUrl}/login`,
     }),
   })
 

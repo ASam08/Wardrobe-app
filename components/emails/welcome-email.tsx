@@ -20,7 +20,7 @@ export default function WelcomeEmail({ name, loginLink }: WelcomeEmailProps) {
   return (
     <Html>
       <Head />
-      <Preview>Welcome to Wardrobe — your timetable at a glance</Preview>
+      <Preview>Welcome to Wardrobe — your wardrobe at a glance</Preview>
       <Body style={body}>
         <Container style={container}>
           <Section style={logoSection}>
@@ -33,7 +33,7 @@ export default function WelcomeEmail({ name, loginLink }: WelcomeEmailProps) {
             /> */}
           </Section>
           <Text style={subheading}>Welcome to Wardrobe, {name}!</Text>
-          <Text style={paragraph}>You're all signed up!</Text>
+          <Text style={paragraph}>You&apos;re all signed up!</Text>
           <Text style={paragraph}>
             Wardrobe is a Wardrobe app, designed to give you your wardrobe at a
             glance, wherever you are.
@@ -49,7 +49,7 @@ export default function WelcomeEmail({ name, loginLink }: WelcomeEmailProps) {
           </Section>
           <Text style={expiry}>Enjoy!</Text>
           <Text style={footer}>
-            You're receiving this because you recently created a Wardrobe
+            You&apos;re receiving this because you recently created a Wardrobe
             account.
           </Text>
         </Container>

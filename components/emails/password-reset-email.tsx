@@ -50,8 +50,8 @@ export default function PasswordResetEmail({
             {`This link expires in ${expiresInHours} hour${expiresInHours !== 1 ? "s" : ""}. If you didn't request a password reset, you can safely ignore this email.`}
           </Text>
           <Text style={footer}>
-            You're receiving this because a password reset was requested for
-            your Wardrobe account.
+            You&apos;re receiving this because a password reset was requested
+            for your Wardrobe account.
           </Text>
         </Container>
       </Body>

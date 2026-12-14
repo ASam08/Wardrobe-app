@@ -92,3 +92,14 @@ export const editUserSchema = z.object({
 })
 
 export type EditUserValues = z.infer<typeof editUserSchema>
+
+export const resetPasswordSchema = z
+  .object({
+    newPassword: passwordSchema,
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  })
+export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>

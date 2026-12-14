@@ -1,91 +1,94 @@
 "use client"
 
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Field, FieldLabel } from "@/components/ui/field"
+import { Field, FieldLabel, FieldError } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
-import { useState } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
-import { toast } from "@/components/ui/toast"
 import { useForm, Controller } from "react-hook-form"
+import { messagesOf } from "@/lib/utils"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
-import { passwordSchema } from "@/lib/schema"
 import { PasswordRequirementsHover } from "@/components/password-requirements-hover"
-import { runAuthAction } from "@/components/account/run-auth-action"
-
-const ResetPasswordFormSchema = z
-  .object({
-    password: passwordSchema,
-    confirmPassword: passwordSchema,
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
-  })
+import { runAuthAction } from "@/components/run-auth-action"
+import Link from "next/link"
+import { resetPasswordSchema, type ResetPasswordValues } from "@/lib/schema"
 
 export function ResetPasswordForm() {
-  const [isPending, setIsPending] = useState(false)
   const searchParams = useSearchParams()
-  const token = searchParams.get("token")
   const router = useRouter()
 
-  const form = useForm({
-    resolver: zodResolver(ResetPasswordFormSchema),
+  const form = useForm<ResetPasswordValues>({
+    resolver: zodResolver(resetPasswordSchema),
+    criteriaMode: "all",
     defaultValues: {
-      password: "",
+      newPassword: "",
       confirmPassword: "",
     },
   })
 
+  const token = searchParams.get("token")
+
+  if (!token) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Link expired</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>This password reset link is invalid or has expired.</p>
+          <Link href="/forgot-password">Request a new link</Link>
+        </CardContent>
+      </Card>
+    )
+  }
+
   const handleSubmit = async (newPassword: string) => {
-    setIsPending(true)
-    if (!token) {
-      toast.add({
-        title: "Invalid password reset link!",
-        description: "The password reset link is missing a token.",
-        timeout: 5000,
-        type: "error",
-      })
-      setIsPending(false)
-      return
-    } else {
-      const ok = await runAuthAction(
-        () => authClient.resetPassword({ newPassword, token }),
-        "Password reset successful!",
-        "Failed to reset password"
-        // "Your password has been reset. You can now log in.",
-        // "The reset link may have expired. Please request a new one."
-      )
-      setIsPending(false)
-      if (ok) {
-        router.push("/login")
-      }
+    const ok = await runAuthAction(
+      () => authClient.resetPassword({ newPassword, token }),
+      "Password reset successful!",
+      "Failed to reset password",
+      "Your password has been reset. You can now log in.",
+      "The reset link may have expired. Please request a new one."
+    )
+    if (ok) {
+      router.replace("/login")
     }
   }
 
   return (
     <Card>
-      <CardHeader>Set New Password</CardHeader>
+      <CardHeader>
+        <CardTitle>Set New Password</CardTitle>
+      </CardHeader>
       <CardContent>
         <form
           id="reset-password-form"
-          onSubmit={form.handleSubmit((data) => handleSubmit(data.password))}
+          onSubmit={form.handleSubmit((data) => handleSubmit(data.newPassword))}
+          className="mt-4 grid gap-3"
         >
           <Controller
-            name="password"
+            name="newPassword"
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>
+                <FieldLabel htmlFor="newPassword">
                   Password <PasswordRequirementsHover />
                 </FieldLabel>
                 <Input
                   {...field}
+                  id="newPassword"
                   type="password"
                   placeholder="Enter your new password"
+                  autoComplete="new-password"
+                  aria-invalid={fieldState.invalid}
                 />
+                {fieldState.invalid && (
+                  <>
+                    <p className="text-sm text-destructive">Password must:</p>
+                    <FieldError errors={messagesOf(fieldState.error!)} />
+                  </>
+                )}
               </Field>
             )}
           />
@@ -94,17 +97,25 @@ export function ResetPasswordForm() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>Confirm Password</FieldLabel>
+                <FieldLabel htmlFor="confirmPassword">
+                  Confirm Password
+                </FieldLabel>
                 <Input
                   {...field}
+                  id="confirmPassword"
                   type="password"
                   placeholder="Confirm your new password"
+                  autoComplete="new-password"
+                  aria-invalid={fieldState.invalid}
                 />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
               </Field>
             )}
           />
-          <Button type="submit" disabled={isPending}>
-            {isPending ? "Resetting..." : "Reset Password"}
+          <Button type="submit" disabled={form.formState.isSubmitting}>
+            {form.formState.isSubmitting ? "Resetting..." : "Reset Password"}
           </Button>
         </form>
       </CardContent>

@@ -25,7 +25,7 @@ import {
   type EmailFormValues,
   type VerifyPasswordValues,
 } from "@/lib/schema"
-import { runAuthAction } from "@/components/account/run-auth-action"
+import { runAuthAction } from "@/components/run-auth-action"
 
 export function EmailForm({ user }: { user: User }) {
   const router = useRouter()

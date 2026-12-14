@@ -1,11 +1,8 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import {
-  Controller,
-  useForm,
-  type FieldError as RHFFieldError,
-} from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
+import { messagesOf } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
@@ -13,20 +10,13 @@ import { Input } from "@/components/ui/input"
 import { PasswordRequirementsHover } from "@/components/password-requirements-hover"
 import { authClient } from "@/lib/auth-client"
 import { changePasswordSchema, type ChangePasswordValues } from "@/lib/schema"
-import { runAuthAction } from "@/components/account/run-auth-action"
+import { runAuthAction } from "@/components/run-auth-action"
 
 const emptyValues: ChangePasswordValues = {
   currentPassword: "",
   newPassword: "",
   confirmPassword: "",
   revokeSessions: true,
-}
-
-function messagesOf(error: RHFFieldError) {
-  return Object.values(error.types!)
-    .flat()
-    .filter((m): m is string => typeof m === "string")
-    .map((message) => ({ message }))
 }
 
 export function PasswordForm() {

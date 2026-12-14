@@ -1,5 +1,5 @@
 import { toast } from "@/components/ui/toast"
-import { runAuthAction } from "@/components/account/run-auth-action"
+import { runAuthAction } from "@/components/run-auth-action"
 
 let add: jest.SpyInstance
 

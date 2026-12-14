@@ -9,7 +9,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { authClient } from "@/lib/auth-client"
 import { personalFormSchema, type PersonalFormValues } from "@/lib/schema"
-import { runAuthAction } from "@/components/account/run-auth-action"
+import { runAuthAction } from "@/components/run-auth-action"
 
 export function PersonalForm({ user }: { user: User }) {
   const router = useRouter()

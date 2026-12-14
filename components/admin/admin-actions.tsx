@@ -30,7 +30,7 @@ import { defaultBanReasons } from "@/lib/constants"
 import { UserRole } from "@/lib/definitions"
 import { useState } from "react"
 import { EditUserDialog } from "@/components/admin/edit-user"
-import { runAuthAction } from "@/components/account/run-auth-action"
+import { runAuthAction } from "@/components/run-auth-action"
 
 type AdminActionsProps = User & {
   currentUserId: string

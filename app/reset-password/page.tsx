@@ -4,10 +4,7 @@ import { redirect } from "next/navigation"
 import { Suspense } from "react"
 
 export default function PasswordResetPage() {
-  if (
-    process.env.EMAIL_DOMAIN === undefined ||
-    process.env.RESEND_API_KEY === undefined
-  ) {
+  if (!process.env.EMAIL_DOMAIN || !process.env.RESEND_API_KEY) {
     redirect("/login")
   }
   return (

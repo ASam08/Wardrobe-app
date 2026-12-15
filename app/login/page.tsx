@@ -4,10 +4,7 @@ import { LoginForm } from "@/components/login-form"
 
 export default function LoginPage() {
   let emailDisabled = false
-  if (
-    process.env.EMAIL_DOMAIN === undefined ||
-    process.env.RESEND_API_KEY === undefined
-  ) {
+  if (!process.env.EMAIL_DOMAIN || !process.env.RESEND_API_KEY) {
     emailDisabled = true
   }
   return (
@@ -20,7 +17,7 @@ export default function LoginPage() {
           Wardrobe App
         </a>
         <Suspense fallback={<div className="text-center">Loading...</div>}>
-          <LoginForm emailDisabled />
+          <LoginForm emailDisabled={emailDisabled} />
         </Suspense>
       </div>
     </div>

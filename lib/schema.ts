@@ -103,3 +103,8 @@ export const resetPasswordSchema = z
     path: ["confirmPassword"],
   })
 export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email({ message: "Invalid email address" }),
+})
+export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>

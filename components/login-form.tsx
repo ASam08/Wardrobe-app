@@ -16,6 +16,7 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
+import { ForgotPasswordDialog } from "@/components/forgot-password-dialog"
 
 export function LoginForm({
   className,
@@ -119,14 +120,14 @@ export function LoginForm({
               <Field>
                 <div className="flex items-center">
                   <FieldLabel htmlFor="password">Password</FieldLabel>
-                  {!emailDisabled && (
-                    <FieldDescription className="text-right">
-                      <Link href="/login/password-reset">Forgot password?</Link>
-                    </FieldDescription>
-                  )}
                 </div>
                 <Input id="password" type="password" name="password" required />
               </Field>
+              {!emailDisabled && (
+                <FieldDescription className="text-right">
+                  <ForgotPasswordDialog />
+                </FieldDescription>
+              )}
               <Field>
                 <Button
                   type="submit"

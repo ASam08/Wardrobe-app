@@ -19,8 +19,8 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
       '@hookform/resolvers':
-        specifier: ^7.0.15
-        version: 7.0.15(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1)(ajv@8.20.0)(react-hook-form@7.93.0)(zod@4.6.7)
+        specifier: ^7.0.16
+        version: 7.0.16(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1)(ajv@8.20.0)(react-hook-form@7.93.0)(zod@4.6.7)
       better-auth:
         specifier: ^1.7.30
         version: 1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4)(next@16.5.1)(pg@8.23.1)(react-dom@19.3.1)(react@19.3.1)
@@ -131,11 +131,11 @@ importers:
         specifier: ^30.5.2
         version: 30.5.2(supports-color@8.1.1)
       prettier:
-        specifier: ^3.10.2
-        version: 3.10.2
+        specifier: ^3.10.3
+        version: 3.10.3
       prettier-plugin-tailwindcss:
         specifier: ^0.8.0
-        version: 0.8.1(prettier@3.10.2)
+        version: 0.8.1(prettier@3.10.3)
       tailwindcss:
         specifier: ^4
         version: 4.3.5
@@ -1159,8 +1159,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@hookform/resolvers@7.0.15':
-    resolution: {integrity: sha512-/GR1f7nIk/rF7mkM59zd2PxzvEG7CENAINuOXhlOYW4WLQK1QYtgjsqFNgxaYD3vIbw2CEyoKPUjSawqxUmq6g==}
+  '@hookform/resolvers@7.0.16':
+    resolution: {integrity: sha512-rOrbtPuzfl1M8n90FDYN5fjdSJMHnOPYK8HOcH3Jd9M0Ao5RYUEWCcDS1DghFSJ0LJ7HDrz+3a/e9jALFkGIPQ==}
     peerDependencies:
       '@standard-schema/spec': ^1.0.0
       '@vinejs/vine': ^2.0.0 || ^3.0.0 || ^4.0.0
@@ -4696,6 +4696,11 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
+    engines: {node: '>=14'}
+    hasBin: true
+
   pretty-format@27.5.1:
     resolution: {integrity: sha512-Qb1gy5OrP5+zDf2Bvnzdl3jsTf1qXVMazbvCoKhtKqVs4/YK4ozX4gKQJJVyNe+cajNPn0KoC0MC3FUmaHWEmQ==}
     engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
@@ -6388,7 +6393,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@hookform/resolvers@7.0.15(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1)(ajv@8.20.0)(react-hook-form@7.93.0)(zod@4.6.7)':
+  '@hookform/resolvers@7.0.16(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1)(ajv@8.20.0)(react-hook-form@7.93.0)(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
       react-hook-form: 7.93.0(@types/react@19.3.3)(react@19.3.1)
@@ -9969,11 +9974,13 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-tailwindcss@0.8.1(prettier@3.10.2):
+  prettier-plugin-tailwindcss@0.8.1(prettier@3.10.3):
     dependencies:
-      prettier: 3.10.2
+      prettier: 3.10.3
 
   prettier@3.10.2: {}
+
+  prettier@3.10.3: {}
 
   pretty-format@27.5.1:
     dependencies:

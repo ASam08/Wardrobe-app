@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { useSearchParams } from "next/navigation"
 import { toast } from "@/components/ui/toast"
@@ -98,19 +104,55 @@ describe("LoginForm", () => {
     })
   })
 
-  describe("forgot password link", () => {
-    it("is shown when email is available", () => {
+  describe("forgot password", () => {
+    const trigger = () =>
+      screen.getByRole("button", { name: "Forgot password?" })
+
+    it("is offered when email is available", () => {
       render(<LoginForm emailDisabled={false} />)
-      expect(
-        screen.getByRole("link", { name: "Forgot password?" })
-      ).toHaveAttribute("href", "/login/password-reset")
+      expect(trigger()).toBeVisible()
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
     })
 
     it("is hidden when email is disabled", () => {
       render(<LoginForm emailDisabled />)
       expect(
-        screen.queryByRole("link", { name: "Forgot password?" })
+        screen.queryByRole("button", { name: "Forgot password?" })
       ).not.toBeInTheDocument()
+    })
+
+    it("opens the reset dialog without signing in", async () => {
+      render(<LoginForm emailDisabled={false} />)
+      await userEvent.click(trigger())
+      expect(
+        await screen.findByRole("heading", { name: "Forgot Password" })
+      ).toBeVisible()
+      expect(signIn).not.toHaveBeenCalled()
+    })
+
+    it("sends a reset request without submitting the login form", async () => {
+      authClientMock.requestPasswordReset.mockResolvedValue({
+        data: {},
+        error: null,
+      })
+      render(<LoginForm emailDisabled={false} />)
+      await userEvent.click(trigger())
+      const dialog = await screen.findByRole("dialog")
+      await userEvent.type(
+        within(dialog).getByLabelText("Email"),
+        "sam@example.com"
+      )
+      await userEvent.click(
+        within(dialog).getByRole("button", { name: "Send Reset Link" })
+      )
+      await waitFor(() =>
+        expect(authClientMock.requestPasswordReset).toHaveBeenCalledWith({
+          email: "sam@example.com",
+          redirectTo: "/reset-password",
+        })
+      )
+      expect(signIn).not.toHaveBeenCalled()
+      expect(router.push).not.toHaveBeenCalled()
     })
   })
 

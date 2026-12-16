@@ -19,6 +19,7 @@ export const authClientMock = {
   updateUser: jest.fn(),
   changeEmail: jest.fn(),
   changePassword: jest.fn(),
+  requestPasswordReset: jest.fn(),
   signOut: jest.fn(),
   signIn: { email: jest.fn() },
   signUp: { email: jest.fn() },

@@ -67,30 +67,19 @@ describe("login page", () => {
   })
 
   describe("email features", () => {
-    it.each([
-      ["both set", "example.com", "re_key"],
-      ["domain missing", undefined, "re_key"],
-      ["API key missing", "example.com", undefined],
-      ["both missing", undefined, undefined],
-      ["blank domain", "", "re_key"],
-      ["blank API key", "example.com", ""],
-    ])("keeps email features off for now when %s", (_label, domain, key) => {
-      setEnv(domain, key)
-      expect(emailDisabled()).toBe("true")
-    })
-
-    it.skip("enables email features when the domain and API key are both set", () => {
+    it("enables email features when the domain and API key are both set", () => {
       setEnv("example.com", "re_key")
       expect(emailDisabled()).toBe("false")
     })
 
-    it.skip("treats a blank domain as missing", () => {
-      setEnv("", "re_key")
-      expect(emailDisabled()).toBe("true")
-    })
-
-    it.skip("treats a blank API key as missing", () => {
-      setEnv("example.com", "")
+    it.each([
+      ["the domain is missing", undefined, "re_key"],
+      ["the API key is missing", "example.com", undefined],
+      ["both are missing", undefined, undefined],
+      ["the domain is blank", "", "re_key"],
+      ["the API key is blank", "example.com", ""],
+    ])("disables email features when %s", (_label, domain, key) => {
+      setEnv(domain, key)
       expect(emailDisabled()).toBe("true")
     })
   })

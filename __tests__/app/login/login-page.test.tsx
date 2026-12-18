@@ -1,5 +1,10 @@
-import { render, screen } from "@testing-library/react"
+import { cleanup, render, screen } from "@testing-library/react"
+import { connection } from "next/server"
 import LoginPage from "@/app/login/page"
+
+jest.mock("next/server", () => ({
+  connection: jest.fn(async () => {}),
+}))
 
 let suspend: Promise<void> | null
 
@@ -25,8 +30,8 @@ function setEnv(domain?: string, key?: string) {
   else process.env.RESEND_API_KEY = key
 }
 
-function emailDisabled() {
-  render(<LoginPage />)
+async function emailDisabled() {
+  render(await LoginPage())
   return screen.getByTestId("login-form").getAttribute("data-email-disabled")
 }
 
@@ -40,9 +45,9 @@ describe("login page", () => {
   })
 
   describe("layout", () => {
-    it("renders the brand and the login form", () => {
+    it("renders the brand and the login form", async () => {
       setEnv("example.com", "re_key")
-      render(<LoginPage />)
+      render(await LoginPage())
       const brand = screen.getByText("Wardrobe App")
       expect(brand.tagName).toBe("A")
       expect(brand.querySelector("svg")).not.toBeNull()
@@ -55,7 +60,7 @@ describe("login page", () => {
       suspend = new Promise<void>((resolve) => {
         release = resolve
       })
-      render(<LoginPage />)
+      render(await LoginPage())
       expect(screen.getByText("Loading...")).toBeVisible()
       expect(screen.queryByTestId("login-form")).toBeNull()
 
@@ -66,10 +71,26 @@ describe("login page", () => {
     })
   })
 
-  describe("email features", () => {
-    it("enables email features when the domain and API key are both set", () => {
+  describe("rendering per request", () => {
+    it("opts out of static prerendering so the environment is read at request time", async () => {
       setEnv("example.com", "re_key")
-      expect(emailDisabled()).toBe("false")
+      await LoginPage()
+      expect(connection).toHaveBeenCalledTimes(1)
+    })
+
+    it("reads the environment on every request", async () => {
+      setEnv(undefined, undefined)
+      expect(await emailDisabled()).toBe("true")
+      cleanup()
+      setEnv("example.com", "re_key")
+      expect(await emailDisabled()).toBe("false")
+    })
+  })
+
+  describe("email features", () => {
+    it("enables email features when the domain and API key are both set", async () => {
+      setEnv("example.com", "re_key")
+      expect(await emailDisabled()).toBe("false")
     })
 
     it.each([
@@ -78,9 +99,9 @@ describe("login page", () => {
       ["both are missing", undefined, undefined],
       ["the domain is blank", "", "re_key"],
       ["the API key is blank", "example.com", ""],
-    ])("disables email features when %s", (_label, domain, key) => {
+    ])("disables email features when %s", async (_label, domain, key) => {
       setEnv(domain, key)
-      expect(emailDisabled()).toBe("true")
+      expect(await emailDisabled()).toBe("true")
     })
   })
 })

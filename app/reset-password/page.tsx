@@ -1,9 +1,11 @@
 import Link from "next/link"
 import { ResetPasswordForm } from "@/components/reset-password-form"
 import { redirect } from "next/navigation"
+import { connection } from "next/server"
 import { Suspense } from "react"
 
-export default function PasswordResetPage() {
+export default async function PasswordResetPage() {
+  await connection()
   if (!process.env.EMAIL_DOMAIN || !process.env.RESEND_API_KEY) {
     redirect("/login")
   }

@@ -1,8 +1,10 @@
 import { GalleryVerticalEnd } from "lucide-react"
+import { connection } from "next/server"
 import { Suspense } from "react"
 import { LoginForm } from "@/components/login-form"
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  await connection()
   let emailDisabled = false
   if (!process.env.EMAIL_DOMAIN || !process.env.RESEND_API_KEY) {
     emailDisabled = true

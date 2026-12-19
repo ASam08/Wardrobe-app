@@ -48,7 +48,7 @@ describe("login page", () => {
     it("renders the brand and the login form", async () => {
       setEnv("example.com", "re_key")
       render(await LoginPage())
-      const brand = screen.getByText("Wardrobe App")
+      const brand = screen.getByText("Quiet Closet")
       expect(brand.tagName).toBe("A")
       expect(brand.querySelector("svg")).not.toBeNull()
       expect(screen.getByTestId("login-form")).toBeVisible()

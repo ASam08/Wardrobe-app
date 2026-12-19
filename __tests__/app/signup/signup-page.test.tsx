@@ -9,13 +9,13 @@ jest.mock("@/components/signup-form", () => ({
 describe("signup page", () => {
   it("renders the brand and the signup form", () => {
     render(<SignupPage />)
-    expect(screen.getByText("Wardrobe App")).toBeVisible()
+    expect(screen.getByText("Quiet Closet")).toBeVisible()
     expect(screen.getByTestId("signup-form")).toBeVisible()
   })
 
   it("renders the brand before the form", () => {
     render(<SignupPage />)
-    const brand = screen.getByText("Wardrobe App")
+    const brand = screen.getByText("Quiet Closet")
     const form = screen.getByTestId("signup-form")
     expect(
       brand.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING
@@ -24,7 +24,7 @@ describe("signup page", () => {
 
   it("renders the logo icon inside the brand link", () => {
     render(<SignupPage />)
-    const brand = screen.getByText("Wardrobe App")
+    const brand = screen.getByText("Quiet Closet")
     expect(brand.tagName).toBe("A")
     expect(brand.querySelector("svg")).not.toBeNull()
   })
